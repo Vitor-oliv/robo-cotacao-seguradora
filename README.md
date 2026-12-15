@@ -66,15 +66,23 @@ pip3 install -r requirements.txt
 
 ## ⚙️ Configuração
 
-**IMPORTANTE**: Antes de executar o robô, você DEVE configurar os seguintes itens no arquivo `config.py`:
+**IMPORTANTE**: as credenciais nunca ficam no código. Copie o `.env.example` para `.env` e preencha:
 
-### 1. Credenciais da Seguradora
+### 1. Credenciais e API (arquivo `.env`)
 
-```python
-SEGURADORA_URL = "https://sistema.seguradora.com.br"  # URL do sistema
-SEGURADORA_LOGIN = "seu_usuario_aqui"                 # Seu usuário
-SEGURADORA_SENHA = "sua_senha_aqui"                   # Sua senha
+```bash
+cp .env.example .env
 ```
+
+```ini
+SEGURADORA_URL=https://sistema.seguradora.com.br
+SEGURADORA_LOGIN=seu_usuario
+SEGURADORA_SENHA=sua_senha
+ESTOQUE_API_URL=https://api.seuestoque.com.br/v1
+ESTOQUE_API_KEY=sua_chave
+```
+
+O `.env` está no `.gitignore` e não vai para o Git.
 
 ### 2. Seletores CSS/XPath
 
@@ -101,15 +109,7 @@ SELETORES = {
 
 ### 3. API de Estoque
 
-Configure a URL e chave de autenticação da sua API:
-
-```python
-ESTOQUE_API_URL = "https://api.seuestoque.com.br/v1"
-ESTOQUE_API_KEY = "sua_api_key_aqui"
-ESTOQUE_ENDPOINT = "/estoque/verificar"  # Endpoint de consulta
-```
-
-**Ajuste também a estrutura da requisição/resposta** no arquivo `modules/estoque.py` conforme a documentação da sua API.
+Ajuste a estrutura da requisição e da resposta em `modules/estoque.py` conforme a documentação da sua API.
 
 ### 4. Tabela de Descontos
 
